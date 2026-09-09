@@ -78,99 +78,19 @@ p.badge {
 
 /* form */
 .contact-form {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-
 }
 
 .contact-form form {
-    width: 40%;
+    width: 450px;
     background-color: var(--background);
     padding: 20px;
     border-radius: var(--border-radius);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.08);
-}
-
-.contact-form form div {
-    position: relative;
-}
-
-.contact-form form div label{
-    position: absolute;
-    left: 10px;
-    z-index: 1000;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 14px;
-    color: #666;
-    transition: 0.7s;
-}
-
-form input , form textarea{
-    min-width: 100%;
-    padding: 10px;
-    border-radius: var(--border-radius);
-    border: none;
-}
-
-.contact-form form div:focus-within label {
-    top: -6px;
-    font-size: 12px;
-    background-color: var(--background);
-    color: #000;
-    padding: 0 5px;
-}
-
-form input::placeholder , form textarea::placeholder{
-    opacity: 0;
-}
-
-form div:focus-within input::placeholder,
-form div:focus-within textarea::placeholder {
-    opacity: 1;
-}
-
-
-form button {
-    background-color: var(--primary);
-    color: var(--white);
-}
-
-form button:hover {
-    background-color: var(--primary-dark);
-    letter-spacing: 1px;
-}
-
-.error-message {
-    position: absolute;
-    left: 10px;
-
-    margin: 0;
-    color: red;
-    font-size: 12px;
-}
-
-.contact-form form div.active label {
-    top: -6px;
-    transform: translateY(0);
-    font-size: 12px;
-    color: #000;
-}
-
-.success-message {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background-color: #3f8f63;
-    color: var(--white);
-    padding: 15px 20px;
-    border-radius: var(--border-radius);
-    z-index: 9999;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
 }
 
 

@@ -1,10 +1,29 @@
-import { orders  , updateOrdersCount , confirmOrder } from "./data.js";
+import { 
+    orders , users ,showMessage  ,updateOrdersCount , confirmOrder 
+    , validateName , validateEmail , validatePassword, 
+    validateConfirmPassword , validatePhone
+} from "./data.js";
 
 const ordersContainer = document.querySelector(".orders");
 const totalSection = document.querySelector(".total-section");
 
+const modal = document.querySelector(".modal");
+const modalAuthForm = document.querySelector(".authForm");
+
+
+const checkoutForm = document.querySelector(".checkout-form");
+const phoneInput = document.getElementById("phone");
+const orderTypeInput = document.getElementById("orderType");
+const addressInput = document.getElementById("address");
+const orderNotesInput = document.getElementById("orderNotes");
+
+
+
 const confirmOrderBtn = document.getElementById("confirmOrder");
 
+
+// 
+let formState = "register";
 
 function showOrders() {
 
@@ -67,6 +86,29 @@ function showOrders() {
 showOrders();
 console.log(orders)
 
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if(currentUser){
+    checkoutForm.style.display="flex";
+}
+
+registerModal(modal);
+
+const inputs = modal.querySelectorAll("input");
+
+inputs.forEach(input => {
+    input.addEventListener("input", () => {
+        const parent = input.parentElement;
+        const message = parent.querySelector(".error-message");
+
+        if (message) {
+            message.remove();
+        }
+
+        input.style.border = "none";
+        input.classList.remove("error");
+    })
+})
+
 ordersContainer.addEventListener("click" , (e)=> {
 
     const card = e.target.closest(".card");
@@ -123,30 +165,341 @@ confirmOrderBtn.addEventListener("click", () => {
         return;
     }
 
-    const confirmedOrder = confirmOrder();
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    checkoutForm.style.display="flex";
+
+    // User is not logged in
+    if (!currentUser) {
+        modal.style.display = "flex";
+        return;
+    }
+
+    
+
+    // User is logged in -> validate checkout
+    if (!validateCheckout()) {
+        return;
+    }
+
+    completeOrder(currentUser);
+});
+
+
+// when order has been completed 
+function completeOrder(currentUser) {
+
+    const customerData = {
+        userId: currentUser.id,
+        phone: phoneInput.value.trim(),
+        orderType: orderTypeInput.value,
+        address:
+            orderTypeInput.value === "delivery"
+                ? addressInput.value.trim()
+                : "",
+        notes: orderNotesInput.value.trim()
+    };
+
+    const confirmedOrder = confirmOrder(customerData);
 
     if (!confirmedOrder) {
         return;
     }
 
-    updateOrdersCount();
+    console.log("Order completed:", confirmedOrder);
+
+    checkoutForm.style.display = "none";
+    totalSection.style.display = "none";
+    document.querySelector(".orders-heading").style.display='none';
 
     ordersContainer.innerHTML = `
         <div class="order-success orders-state">
-
             <h2>Order Confirmed! 🎉</h2>
 
             <p>Your order has been successfully placed.</p>
 
-            <p> Order ID: <strong>${confirmedOrder.id}</strong></p>
+            <p>
+                Order ID:
+                <strong>${confirmedOrder.id}</strong>
+            </p>
 
-            <p> Total: <strong>$${confirmedOrder.total.toFixed(2)}</strong> </p>
+            <p>
+                Total:
+                <strong>$${confirmedOrder.total.toFixed(2)}</strong>
+            </p>
 
-            <a href="menu.html" class="primary"> Continue Browsing </a>
-
+            <a href="menu.html" class="primary">
+                Continue Browsing
+            </a>
         </div>
     `;
 
-    totalSection.style.display = "none";
-    document.querySelector(".orders-heading").style.display='none';
+    updateOrdersCount();
+}
+
+
+
+function registerModal(modal){
+
+    modal.addEventListener("click", (e) => {
+
+        // Close modal by close button or click on modal container
+        if(e.target.id === "closeModal" || e.target === modal){
+            modal.style.display = "none";
+        }
+
+        // Switch Register / Login
+        if(e.target.classList.contains("changeForm")){
+            formState = formState === "register" ? "login" : "register";
+            changeForm();
+        }
+
+    });
+
+}
+
+
+function changeForm(){
+    if(formState === "register"){
+        modalAuthForm.innerHTML=`
+                <button type="button" id="closeModal" >&times;</button>
+
+                <h2>Register Form</h2>
+                <p>
+                    Please Fill All Fields To Complete Orders Operation
+                </p>
+
+                <div class="form-field">
+                    <label for="fullName">Full Name</label>
+
+                    <input type="text" id="fullName" placeholder="Ex: example@gmail.com" >
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+
+                    <input type="text" id="email" placeholder="Ex: example@gmail.com" >
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+
+                    <input type="password" id="password" placeholder="Choose a password" >
+                </div>
+
+                <div class="form-field">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" >
+                </div>
+                
+                <span id="changeForm" class="changeForm">I already have an account</span>
+
+                <button type="submit" id="register" class="secondary" >Register</button>
+        `
+
+    } 
+    else if(formState === "login") {
+        modalAuthForm.innerHTML=`
+                <button type="button" id="closeModal" >&times;</button>
+
+                <h2>Login Form</h2>
+                <p>
+                    Please Fill All Fields To Complete Orders Operation
+                </p>
+
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+
+                    <input type="text" id="email" placeholder="Ex: example@gmail.com" >
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+
+                    <input type="password" id="password" placeholder="Choose a password" >
+                </div>
+
+                <span id="changeForm"  class="changeForm">I have not account</span>
+
+                <button type="submit" id="login" class="secondary" >Login</button>
+        `;
+
+    }
+
+    const inputs = modal.querySelectorAll("input");
+
+    inputs.forEach(input => {
+        input.addEventListener("input", () => {
+            const parent = input.parentElement;
+            const message = parent.querySelector(".error-message");
+
+            if (message) {
+                message.remove();
+            }
+
+            input.style.border = "none";
+            input.classList.remove("error");
+        })
+    })
+
+}
+
+
+
+
+modal.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    //  ===== login =====
+    if (formState === "login") {
+
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+
+        [ email , password ].forEach(input => {
+            if(input.value === ""){
+                input.classList.add("error")
+            }
+        })
+
+        if (!email.value.trim()) {
+            showMessage("Enter your email.", "error", email);
+            return;
+        }
+
+        if (!password.value.trim()) {
+            showMessage("Enter your password.", "error", password);
+            return;
+        }
+
+        const user = users.find(user =>
+            user.email === email.value.trim() &&
+            user.password === password.value
+        );
+
+        if (!user) {
+            showMessage("Email or password is incorrect.", "error", password);
+            return;
+        }
+
+        localStorage.setItem("currentUser", JSON.stringify(user));
+
+        console.log("Login successful:", user);
+
+        checkoutForm.style.display= "flex"; 
+    }
+
+    //  ===== register =====
+    if (formState === "register") { 
+        const fullName = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+    
+        const validName = validateName(fullName);
+        const validEmail = validateEmail(email);
+        const validPassword = validatePassword(password);
+        const validConfirmPassword = validateConfirmPassword( password, confirmPassword);
+    
+        [fullName , email , password , confirmPassword].forEach(input => {
+            if(input.value === ""){
+                input.classList.add("error")
+            }
+        })
+    
+        if ( !validName || !validEmail || !validPassword || !validConfirmPassword ) {
+            return;
+        }
+    
+        const existingUser = users.find(user => user.email === email.value.trim());
+        if(existingUser){
+            showMessage("This email is already registered.", "error", email);
+            return;
+        }
+    
+    
+        const newUser = {
+            id: `USR-${Date.now()}`,
+            fullName: fullName.value.trim(),
+            email: email.value.trim(),
+            password: password.value,
+            role: "user"
+        };
+    
+        users.push(newUser);
+    
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("currentUser", JSON.stringify(newUser));
+    
+        console.log("User registered:", newUser);
+
+        checkoutForm.style.display= "flex";
+    }
+
+    modal.style.display = "none";
 });
+
+
+
+// ================= Order Type =================
+
+checkoutForm.addEventListener("change", (e) => {
+
+    if (e.target.id !== "orderType") {
+        return;
+    }
+
+    const addressField = checkoutForm.querySelector("form .address-field");
+
+
+    if (e.target.value === "delivery") {
+
+        addressField.style.display = "block";
+
+    } else {
+
+        addressField.style.display = "none";
+
+    }
+
+});
+
+if(phoneInput){
+    phoneInput.addEventListener("input" , ()=> {
+        let phone = phoneInput.value.split("");
+    
+        phoneInput.value = phone.filter(n => n !== " ").filter(n => !isNaN(n)).join("");
+    })
+}
+
+
+function validateCheckout() {
+
+    const orderType = orderTypeInput.value;
+    const address = addressInput.value.trim();
+
+    // Phone
+    if(!validatePhone(phoneInput)){
+        return false;
+    }
+
+    // Order Type
+    if (!orderType) {
+        showMessage( "Please select your order type.", "error", orderTypeInput );
+        return false;
+    }
+
+    // Address
+    if (orderType === "delivery" && !address) {
+        showMessage("Please enter your delivery address.", "error", addressInput);
+        return false;
+    }
+
+    // Notes
+    if (orderNotesInput.value.length > 500) {
+        showMessage( "Order notes must not exceed 500 characters.", "error", orderNotesInpu );
+        return false;
+    }
+
+    return true;
+}

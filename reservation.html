@@ -25,7 +25,7 @@
     <!-- icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
-<body>
+<body data-page="customer">
     <!-- header -->
     <header class="header">
         <div class="container">
@@ -59,45 +59,53 @@
             </div>
         </div>
     </header>
+
     <main>
         <!-- Reservation Section -->
         <section class="reservation">
+
             <div class="content">
                 <p class="badge">📅 Make a Reservation</p>
+
                 <h2>Reserve Your Table</h2>
-                <p>Planning a special meal? Reserve your table in advance and let us take care of the rest.</p>
+
+                <p>
+                    Planning a special meal? Reserve your table in advance
+                    and let us take care of the rest.
+                </p>
             </div>
 
-            <form class="book-table">
+            <form class="book-table" id="reservationForm">
 
-                <div class="name-div">
-                    
-                    <input type="text" name="" id="fullName" placeholder="Enter your your name">
+                <div class="form-field">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" >
                 </div>
 
-
-                <div class="email-div">
-                    
-                    <input type="email" name="" id="emailAddress" placeholder="Enter your email">
+                <div class="form-field">
+                    <label for="emailAddress">Email Address</label>
+                    <input type="text" id="emailAddress" placeholder="Enter your email">
                 </div>
 
                 <div class="date-time">
 
-                    <div class="date-div">
-                        <label for="date">Date:</label>
+                    <div class="form-field">
+                        <label for="date">Reservation Date</label>
                         <input type="date" id="date">
                     </div>
 
-                    <div class="time-div">
-                        <label for="time">Time:</label>
+                    <div class="form-field">
+                        <label for="time">Reservation Time</label>
                         <input type="time" id="time">
                     </div>
 
                 </div>
 
-                <div class="guests-div">
-                    <select name="" id="guests">
-                        <option value="">Number of Guests</option>
+                <div class="form-field">
+                    <label for="guests">Number of Guests</label>
+
+                    <select id="guests">
+                        <option value="">Select number of guests</option>
                         <option value="Guest 1">Guest 1</option>
                         <option value="Guest 2">Guest 2</option>
                         <option value="Guest 3">Guest 3</option>
@@ -107,15 +115,21 @@
                     </select>
                 </div>
 
-                <div class="requests-div">
-                    <textarea  name="" id="spacialRequests" placeholder="Any special requests ?"></textarea>
+                <div class="form-field">
+                    <label for="spacialRequests">Special Requests</label>
+
+                    <textarea id="spacialRequests" placeholder="Any special requests?"></textarea>
+
                     <span id="spacialRequestsLength">Letters : 0</span>
                 </div>
 
-                <button id="reserveTable">Reserve My Table</button>
+                <button type="submit" id="reserveTable" > Reserve My Table </button>
+
             </form>
+
         </section>
     </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">

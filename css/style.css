@@ -322,6 +322,107 @@ main section.show {
 }
 
 
+/*  Forms  */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: var(--border-radius);
+    /* background-color: var(--background); */
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* .form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+} */
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--secondary-text);
+    opacity: 0.7;
+}
+
+/* Focus */
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(121, 85, 72, 0.12);
+}
+
+/* Error */
+
+.form-field input.error,
+.form-field select.error,
+.form-field textarea.error {
+    border: 1px solid #d32f2f;
+}
+
+.form-field .error-message {
+    margin: 0;
+    color: #d32f2f;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Success */
+
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    padding: 15px 20px;
+
+    background-color: #3f8f63;
+    color: var(--white);
+
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Buttons */
+
+form button {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+form button:hover {
+    background-color: var(--primary-dark);
+    letter-spacing: 1px;
+}
+
+
 /* MODAL */
 
 main .modal {

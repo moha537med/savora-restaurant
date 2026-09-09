@@ -428,42 +428,217 @@ export function updateOrdersCount() {
 
 // === Confirm Order ===
 
-export function confirmOrder() {
+export function confirmOrder(customerData) {
 
-    if (orders.length === 0) {
-        return null;
-    }
+    if (orders.length === 0) return null;
 
     const newOrder = {
-        id: `SV-${Date.now()}`,
-        items: [...orders],
-        total: orders.reduce(
-            (total, order) => {
-                const price = order.isSpecialOffer
-                    ? order.price * 0.8
-                    : order.price;
 
-                return total + price * order.quantity;
-            },
-            0
-        ),
+        id: `SV-${Date.now()}`,
+        userId: customerData.userId,
+        items: [...orders],
+        total: orders.reduce((total, order) => {
+            const price = order.isSpecialOffer
+                ? order.price * 0.8
+                : order.price;
+
+            return total + price * order.quantity;
+
+        }, 0),
+        phone: customerData.phone,
+        orderType: customerData.orderType,
+        address: customerData.address,
+        notes: customerData.notes,
         status: "confirmed",
         createdAt: new Date().toISOString()
     };
 
     confirmedOrders.push(newOrder);
 
-    localStorage.setItem(
-        "confirmedOrders",
-        JSON.stringify(confirmedOrders)
-    );
-
+    localStorage.setItem("confirmedOrders", JSON.stringify(confirmedOrders));
     orders.length = 0;
 
-    localStorage.setItem(
-        "orders",
-        JSON.stringify(orders)
-    );
+    localStorage.setItem( "orders", JSON.stringify(orders));
 
     return newOrder;
 }
+
+
+
+
+
+// message will show when occuring an error in form validation
+export function showMessage(msg, type, elmenet) {
+
+    if (type === "success") {
+        const message = document.createElement("p");
+        message.textContent = msg;
+        message.classList.add(`${type}-message`);
+        document.body.append(message);
+
+        setTimeout(()=>{
+            message.remove()
+        },3000)
+        return;
+    }
+
+    const parent = elmenet.parentElement;
+    elmenet.classList.add(`${type}`);
+
+    const oldMessage = parent.querySelector(".error-message");
+
+    if (oldMessage) {
+        oldMessage.remove();
+    }
+    const message = document.createElement("p");
+
+    message.textContent = msg;
+    message.classList.add(`${type}-message`);
+
+
+    parent.style.marginBottom="0"
+    parent.append(message);
+}
+
+
+// validation for full name input
+export function validateName(element){
+    let fullName = element.value.trim();
+    if(!fullName) {
+        showMessage("Enter your name , sir" , "error" , element);
+        return false;
+    }
+
+    let names = fullName.split(" ").filter(n => n !== "");
+
+    if(names.length < 2){
+        showMessage("Should enter at least first and second name" , "error" , element);
+        return false;
+    }
+
+    if(names.some(n => n.length < 3)){
+        showMessage("Each name must contain at least 3 letters." , "error" , element);
+        return false;
+    }
+
+    const nameRegex = /^[A-Za-z\u0600-\u06FF ]+$/;
+
+    // check username is only letters
+    if (!nameRegex.test(names.join(" "))) {
+        showMessage("Your name must contain letters only." , "error" ,element)
+        return false;
+    }
+
+    return true;
+}
+
+
+// validation for phone number input
+export function validatePhone(element){
+    let phone = element.value.trim();
+
+    if(phone.length !== 11 ){
+        showMessage("Your phone number must contain 11 numbers" , "error" , element);
+        return false;
+    }
+
+    const phoneRegex = /^01(0|1|2|5)\d{8}$/;
+
+    if (!phoneRegex.test(phone)) { 
+        showMessage( "Please enter a valid Egyptian phone number.", "error", element );
+        return false; 
+    }
+
+    return true;
+}
+
+
+// validation for email input
+export function validateEmail(element) {
+    
+    let email = element.value.trim();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+        showMessage("Please enter a valid email address","error",element);
+        return false;
+    }
+
+    return true;
+}
+
+
+// validation for password input
+export function validatePassword(element) {
+    const password = element.value.trim();
+
+    if (!password) {
+        showMessage("Enter your password, sir", "error", element);
+        return false;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error", element);
+        return false;
+    }
+
+    if (/\s/.test(password)) {
+        showMessage("Password must not contain spaces.", "error", element);
+        return false;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+        showMessage("Password must contain at least one uppercase letter.", "error", element);
+        return false;
+    }
+
+    if (!/[a-z]/.test(password)) {
+        showMessage("Password must contain at least one lowercase letter.", "error", element);
+        return false;
+    }
+
+    if (!/[0-9]/.test(password)) {
+        showMessage("Password must contain at least one number.", "error", element);
+        return false;
+    }
+
+    if (!/[!@#$%^&*(),.?":{}|<>_\-+=/\\[\];'`~]/.test(password)) {
+        showMessage("Password must contain at least one special character.", "error", element);
+        return false;
+    }
+
+    return true;
+}
+
+// vaildation for confirm password
+export function validateConfirmPassword(passwordElement, confirmElement) {
+    const password = passwordElement.value;
+    const confirmPassword = confirmElement.value;
+
+    if (!confirmPassword) {
+        showMessage("Confirm your password.", "error", confirmElement);
+        return false;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error", confirmElement);
+        return false;
+    }
+
+    return true;
+}
+
+
+// users and admin
+export let users = JSON.parse(localStorage.getItem("users")) || [
+    {
+        id: 1,
+        fullName: "Admin",
+        email: "admin@savora.com",
+        password: "Admin@123",
+        role: "admin"
+    }
+];
+
+localStorage.setItem("users", JSON.stringify(users));

@@ -27,7 +27,7 @@
     <!-- icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
-<body>
+<body data-page="customer">
     <!-- header -->
     <header class="header">
         <div class="container">
@@ -103,38 +103,40 @@
             </div>
         </section>
 
-        <!-- Contact Form -->
+        <!-- Contact Form Section -->
         <section class="contact-form">
             <p class="badge">💬 Send a Message</p>
             <h2>How Can We Help?</h2>
 
-            <form action="" id="form">
-                <div class="name-div">
+            <form id="form">
+
+                <div class="form-field">
                     <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" placeholder="Enter your full name .....">
+                    <input type="text" id="fullName" placeholder="Enter your full name" >
                 </div>
 
-                <div class="email-div">
+                <div class="form-field">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" placeholder="Enter your email address .....">
+                    <input type="text" id="email" placeholder="Enter your email address" >
                 </div>
 
-                <div class="phone-div">
+                <div class="form-field">
                     <label for="phoneNumber">Phone Number</label>
-                    <input type="text" id="phoneNumber" placeholder="Enter your phone number .....">
+                    <input type="text" id="phoneNumber" placeholder="Enter your phone number" >
                 </div>
-                
-                <div class="subject-div">
+
+                <div class="form-field">
                     <label for="subject">Subject</label>
-                    <input type="text" id="subject" placeholder="Enter your Subject.....">
+                    <input type="text" id="subject" placeholder="Enter your subject" >
                 </div>
 
-                <div class="message-div">
+                <div class="form-field">
                     <label for="message">Message</label>
-                    <textarea name="" id="message" placeholder="Enter your message "></textarea>
+                    <textarea id="message" placeholder="Enter your message"></textarea>
                 </div>
 
-                <button type="submit">Send Message</button>
+                <button type="submit" class="">Send Message</button>
+
             </form>
         </section>
 

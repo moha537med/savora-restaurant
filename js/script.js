@@ -6,6 +6,21 @@ const navMobile = document.querySelector('.header .nav-mobile');
 const navbarLinks = document.querySelectorAll('.pages-links li a');
 
 
+// Entry Page Protection
+const pageType = document.body.dataset.page;
+
+const enteredRestaurant = sessionStorage.getItem("restaurantEntered");
+
+
+// Customer pages
+if (pageType === "customer") {
+
+    if (!enteredRestaurant) {
+        window.location.href = "admin-login.html";
+    }
+
+}
+
 // observe each section and add class show when it is in the viewport
 const sections = document.querySelectorAll("main section");
 

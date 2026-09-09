@@ -8,16 +8,19 @@
     color: var(--background-dark);
 }
 
-/* reservation section  */
+/* ==================== Reservation Form ==================== */
+
 main .reservation {
     width: 80%;
     margin: 60px auto;
+
     display: flex;
     justify-content: space-between;
 }
 
 .reservation .content {
     width: 40%;
+
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -25,24 +28,14 @@ main .reservation {
 
 .reservation form {
     width: 45%;
+
     background-color: var(--background);
+
     padding: 20px;
+
     border-radius: var(--border-radius);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.08);
-}
 
-.reservation form button {
-    background-color: var(--primary);
-    color: var(--white);
-}
-
-.reservation form div {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
 }
 
 .reservation form .date-time {
@@ -51,56 +44,14 @@ main .reservation {
     gap: 15px;
 }
 
-.reservation form .date-div,
-.reservation form .time-div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.reservation form .date-div label,
-.reservation form .time-div label {
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.reservation form .date-div input,
-.reservation form .time-div input {
+.reservation form .date-time .form-field {
     width: 100%;
-    box-sizing: border-box;
 }
 
-.reservation form label , .reservation form span {
-    gap: 18px;
-    color: var(--text);
-}
-
-.reservation form input , .reservation form select , .reservation form textarea{
-    padding: 10px;
-    border-radius: var(--border-radius);
-    border: none;
-}
-
-.reservation form input.error , .reservation form select.error , .reservation form textarea.error{
-    border: 1px solid red;
-}
-
-form div p.error {
-    font-size: 14px;
-    color: red;
-    text-align: center;
-}
-
-.correct{
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-    padding: 20px;
-    border-radius: var(--border-radius);
-    background-color: #080;
-    color: var(--white);
+.reservation form #spacialRequestsLength {
+    align-self: flex-end;
+    font-size: 12px;
+    color: var(--secondary-text);
 }
 
 

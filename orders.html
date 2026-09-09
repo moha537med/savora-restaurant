@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/orders.css">
 </head>
-<body>
+<body data-page="customer">
     <!-- header -->
     <header class="header">
         <div class="container">
@@ -67,11 +67,86 @@
         </section>
 
         <section class="total-section">
+            <form action="" class="checkout-form">
+                <h2>Complete Your Order</h2>
+
+                <p>
+                    Please fill in your order details to complete your order.
+                </p>
+
+
+                <div class="form-field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Ex: 01012345678" >
+                </div>
+
+
+                <div class="form-field">
+                    <label for="orderType"> Order Type </label>
+                    <select id="orderType">
+                        <option value=""> Select order type </option>
+
+                        <option value="delivery">Deliver </option>
+
+                        <option value="pickup">Pickup</option>
+                    </select>
+                </div>
+
+
+                <div class="form-field address-field" style="display: none;" >
+                    <label for="address"> Delivery Address </label>
+                    <textarea id="address" placeholder="Enter your delivery address" rows="3" ></textarea>
+                </div>
+
+
+                <div class="form-field">
+                    <label for="orderNotes"> Order Notes <span>(Optional)</span> </label>
+                    <textarea id="orderNotes" placeholder="Any special instructions?" rows="3" ></textarea>
+                </div>
+
+            </form>
+
             <div class="actions">
                 <span class="totalPrice"></span>
                 <button class="secondary" id="confirmOrder">Confirm Order</button>
             </div>
         </section>
+
+        <div class="modal">
+
+            <form class="modal-content authForm" id="registerForm">
+
+                <button type="button" id="closeModal" >&times;</button>
+
+                <h2>Register Form</h2>
+                <p> Please Fill All Fields To Complete Orders Operation </p>
+
+                <div class="form-field">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Ex: example@gmail.com" >
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="text" id="email" placeholder="Ex: example@gmail.com" >
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Choose a password" >
+                </div>
+
+                <div class="form-field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" >
+                </div>
+
+                <span id="changeForm" class="changeForm">I have already account</span>
+
+                <button type="submit" id="register" class="secondary" >Register</button>
+            </form>
+
+        </div>
 
         <!-- CTA Section -->
         <section class="cta-section order-cta">
