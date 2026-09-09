@@ -5,6 +5,20 @@ const adminLoginForm = document.getElementById("adminLoginForm");
 const adminEmail = document.getElementById("adminEmail");
 const adminPassword = document.getElementById("adminPassword");
 
+const inputs = adminLoginForm.querySelectorAll("input");
+    inputs.forEach(input => {
+        input.addEventListener("input" ,()=> {
+            const parent = input.parentElement;
+            const message = parent.querySelector(".error-message");
+
+            if (message) {
+                message.remove();
+            }
+
+            input.style.border = "";
+            input.classList.remove("error")
+        })
+    });
 
 
 // Login

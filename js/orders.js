@@ -472,6 +472,22 @@ if(phoneInput){
     })
 }
 
+if(checkoutForm){
+    const inputs = checkoutForm.querySelectorAll("input , select , textarea");
+    inputs.forEach(input => {
+        input.addEventListener("input" ,()=> {
+            const parent = input.parentElement;
+            const message = parent.querySelector(".error-message");
+
+            if (message) {
+                message.remove();
+            }
+
+            input.style.border = "";
+            input.classList.remove("error")
+        })
+    });
+}
 
 function validateCheckout() {
 
